@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-031011-F4C9-GarciaMarcoUniformToeplitzFactorization51",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a positive integer $C$ such that for every positive integer $n$ and every complex $n\\times n$ matrix $M$, there are an invertible complex $n\\times n$ matrix $P$ and complex $n\\times n$ Toeplitz matrices $T_1,\\ldots,T_C$ satisfying\n$$\nM=P T_1\\cdots T_C \\, ?\n$$",
+          "title": "Uniform Toeplitz factorization with an invertible left factor (García-Marco–Márquez-Corbella–Seco, Conjecture 5.1)",
+          "value": "The conjecture asks whether every complex square matrix can be reduced by invertible row operations to a product of a uniformly bounded number of Toeplitz matrices."
+        },
+        "zh": {
+          "statement": "是否存在正整数 $C$，使得对每个正整数 $n$ 和每个 $n\\times n$ 复矩阵 $M$，都存在一个 $n\\times n$ 可逆复矩阵 $P$ 和 $n\\times n$ 复 Toeplitz 矩阵 $T_1,\\ldots,T_C$，满足\n$$\nM=P T_1\\cdots T_C \\, ?\n$$",
+          "title": "允许可逆左因子的统一 Toeplitz 分解（García-Marco、Márquez-Corbella 与 Seco 猜想 5.1）",
+          "value": "该猜想考察任意复方阵能否经可逆行变换化为 Toeplitz 矩阵的乘积，并且所需的 Toeplitz 因子数有统一上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ignacio García-Marco",
+          "Irene Márquez-Corbella",
+          "Daniel Seco"
+        ],
+        "locator": "§5.2, Conjecture 5.1, first sentence, printed and PDF p. 16.",
+        "path": "README.md",
+        "prior_credit": "García-Marco, Márquez-Corbella, and Seco proposed the factorization in the first sentence of Conjecture 5.1. They report that $C=3$ suffices in dimensions $3$ and $4$.",
+        "revision": "58891096fff7b8a2aa271eff851c9b145d694f0e",
+        "sha256": "c5792dac56ea31e8297bdc3116d954448d3261eb6cd44bdd1cb4939bb51bbeee"
+      },
+      "state": "preparing",
+      "target_digest": "00259f5c8e9d6677e52c6cd252646c9b3028fe497b8eaa1ef3fdc311f3bbab09"
+    }
+  }
 }
