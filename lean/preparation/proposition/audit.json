@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 there are no adjacent pairs, so all scalar matrices are Toeplitz, as §1 notes on p. 2.",
+      "clause": "toeplitz-adjacent-diagonals",
+      "conclusion": "The entries of each adjacent diagonal pair agree. Iterating this equality makes the whole diagonal constant.",
+      "definitions": "The one-based row and column numbers in equation (1) correspond to the zero-based Fin n indices. Both indices advance by one.",
+      "dependencies": "The test is defined directly with Mathlib finite indices, natural-number inequalities and complex matrix entries.",
+      "hypotheses": "The equality applies when both successor indices lie within the same complex square matrix.",
+      "nonvacuity": "The identity and zero matrices satisfy the definition at every positive size. At n ≥ 2 the predicate compares actual distinct entries.",
+      "quantifiers": "The row and column indices vary independently, and each must have an in-range successor.",
+      "scope_and_credit": "Ordinary Toeplitz is defined by the authors in §1, equation (1), p. 1. Their quasi-Toeplitz definition appears separately on p. 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal domain includes size one and singular matrices. The positivity guards exclude zero size and zero length.",
+      "clause": "uniform-positive-length-and-domain",
+      "conclusion": "Each admissible dimension and each matrix of that size must admit a factorization with the same fixed count C.",
+      "definitions": "The natural number C counts factors. Matrix (Fin n) (Fin n) ℂ is the type of complex square matrices of size n.",
+      "dependencies": "The ambient matrices are fixed in §1, p. 1. The uniform count and matrix quantifiers come from the first sentence of Conjecture 5.1, p. 16.",
+      "hypotheses": "The input includes all ranks, and the only dimension restriction is that n is positive.",
+      "nonvacuity": "Every positive size admits identity and zero inputs, so the universal domain includes both invertible and singular matrices.",
+      "quantifiers": "One positive C is selected before the universal quantifiers on n and M, so the same C must serve all inputs.",
+      "scope_and_credit": "The three paper authors pose the uniform assertion and report C = 3 for dimensions 3 and 4 on p. 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For C = 1 the product has a single Toeplitz factor. Singular M are permitted because the Toeplitz factors can be singular.",
+      "clause": "invertible-left-factor-and-ordered-product",
+      "conclusion": "The equality places P on the left of the ordered product. Left multiplication by its inverse gives a Toeplitz product row equivalent to M.",
+      "definitions": "IsUnit P expresses invertibility. List.ofFn enumerates the factors in increasing finite-index order, and List.prod multiplies them in that order.",
+      "dependencies": "Section 1, p. 1 defines ordered Toeplitz products. Proposition 4.3, p. 8 gives the left position of the invertible factor.",
+      "hypotheses": "The matrices have the common complex square matrix type. P is invertible and each member of T is ordinary Toeplitz.",
+      "nonvacuity": "For invertible M choose P = M and identity factors. For zero M take P = I, a zero Toeplitz factor and identity padding.",
+      "quantifiers": "Both P and T are chosen after M. Every index k in Fin C must yield a Toeplitz matrix.",
+      "scope_and_credit": "The first sentence of the authors’ Conjecture 5.1 is the affirmative assertion. The pinned TrureTuring result supplies its general negation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For s = C no padding is required. If the empty product is allowed, a full tuple of identities preserves its value.",
+      "clause": "identity-padding",
+      "conclusion": "Appending C−s identities to an ordered product of length s ≤ C preserves its value and gives the exact-length factorization.",
+      "definitions": "Fin C specifies exact length. The identity is Toeplitz because shifting both indices preserves whether the indices are equal.",
+      "dependencies": "Padding follows from the matrix identity law and the ordinary Toeplitz criterion in §1, equation (1), p. 1.",
+      "hypotheses": "The identity padding factors have the common size n and can be appended while preserving the order and the left unit.",
+      "nonvacuity": "At each positive size an identity matrix exists and supplies Toeplitz factors for every required padding length.",
+      "quantifiers": "For each positive size and each positive C, a factorization of length at most C can be enlarged to length C.",
+      "scope_and_credit": "The authors’ phrase C Toeplitz matrices gives an exact count. The identity argument justifies the equivalent upper-bound formulation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6b92ce3a54107360dda84e380d8d72505cf1af400475bd0939b4ab08060ec17f",
+  "repository": "lean4human/L4H-20261210-031011-F4C9-GarciaMarcoUniformToeplitzFactorization51",
+  "reviewer_operation": "site-review-AUYPhU6ofomsrrMgppUOFedPLi6lS8M9J8ushhMz04U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README gives the complete first assertion of Conjecture 5.1. Its uniform positive count, positive sizes, arbitrary complex inputs, left unit, ordered Toeplitz factors and matrix equality are all present in the frozen target. Identity padding justifies the equivalent reading with an upper bound. The next sentence begins In particular and states a separate numerical inequality for maxima. Fixed-size results and subsequent conjectures have their own scopes. The frozen target states the affirmative conjecture and the pinned upstream declaration proves its negation.",
+  "source_digest": "c5792dac56ea31e8297bdc3116d954448d3261eb6cd44bdd1cb4939bb51bbeee",
+  "target_id": "proposition"
+}

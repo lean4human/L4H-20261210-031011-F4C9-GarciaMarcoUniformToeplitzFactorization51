@@ -24,6 +24,30 @@
           "value": "该猜想考察任意复方阵能否经可逆行变换化为 Toeplitz 矩阵的乘积，并且所需的 Toeplitz 因子数有统一上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Size one allows every scalar matrix as Toeplitz. Zero size and length are excluded. Singular matrices remain in the input domain.",
+        "correspondence": {
+          "conclusion": "One count C works for all positive sizes and inputs, with each matrix equal to a left unit times C ordered Toeplitz factors.",
+          "correspondence": "The successor bounds on Fin n give the paper’s adjacent diagonal test. IsUnit supplies invertibility and the list gives the product order.",
+          "definitions": "Equation (1) defines ordinary Toeplitz matrices, and Proposition 4.3 explicitly places the invertible multiplier on the left.",
+          "hypotheses": "The size and common count are positive integers. The entries are complex and the input matrix can have arbitrary rank.",
+          "reviewer": "site-review-AUYPhU6ofomsrrMgppUOFedPLi6lS8M9J8ushhMz04U",
+          "scope": "The target covers the first sentence. The numerical comparison following In particular and the neighboring numbered conjectures have separate scopes.",
+          "source_statement": "The proposition is the complete first sentence of Conjecture 5.1 in §5.2, printed and PDF p. 16 of arXiv:2506.16432v1."
+        },
+        "dependencies": "The target imports Mathlib for complex numbers, finite indices, matrices, units and ordered lists. The separate disproof imports the pinned TrureTuring module.",
+        "domains": "All matrices lie in Matrix (Fin n) (Fin n) ℂ. Both C and n are natural numbers guarded by strict positivity.",
+        "evidence": {
+          "audit_sha256": "c27c03d46b67e3268d0b5ce205c1f74755fd7c62a3e0d83f431d8915a0cacdee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6b92ce3a54107360dda84e380d8d72505cf1af400475bd0939b4ab08060ec17f"
+        },
+        "nonvacuity": "The universal input domain contains the identity and zero at every admissible size, as well as all remaining complex square matrices.",
+        "preparer": "site-publication-58891096fff7b8a2aa271eff851c9b145d694f0e",
+        "reviewer": "site-review-AUYPhU6ofomsrrMgppUOFedPLi6lS8M9J8ushhMz04U",
+        "source_sha256": "c5792dac56ea31e8297bdc3116d954448d3261eb6cd44bdd1cb4939bb51bbeee",
+        "target_digest": "00259f5c8e9d6677e52c6cd252646c9b3028fe497b8eaa1ef3fdc311f3bbab09"
+      },
       "source": {
         "authors": [
           "Ignacio García-Marco",
@@ -36,7 +60,7 @@
         "revision": "58891096fff7b8a2aa271eff851c9b145d694f0e",
         "sha256": "c5792dac56ea31e8297bdc3116d954448d3261eb6cd44bdd1cb4939bb51bbeee"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "00259f5c8e9d6677e52c6cd252646c9b3028fe497b8eaa1ef3fdc311f3bbab09"
     }
   }

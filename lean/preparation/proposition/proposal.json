@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A matrix $T$ is Toeplitz if $T_{i,j}=T_{i+1,j+1}$ for every $1\\le i,j<n$.",
+      "id": "toeplitz-adjacent-diagonals",
+      "lean_fragment": "def GarciaMarcoToeplitz.IsOrdinaryToeplitz {n : ℕ} (T : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ∀ (i j : Fin n) (hi : i.val + 1 < n) (hj : j.val + 1 < n),\n    T i j = T ⟨i.val + 1, hi⟩ ⟨j.val + 1, hj⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a positive integer $C$ such that for every positive integer $n$ and every complex $n\\times n$ matrix $M$",
+      "id": "uniform-positive-length-and-domain",
+      "lean_fragment": "  ∃ C : ℕ, 0 < C ∧ ∀ (n : ℕ), 0 < n →\n    ∀ M : Matrix (Fin n) (Fin n) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are an invertible complex $n\\times n$ matrix $P$ and complex $n\\times n$ Toeplitz matrices $T_1,\\ldots,T_C$ satisfying\n$$\nM=P T_1\\cdots T_C \\, ?\n$$",
+      "id": "invertible-left-factor-and-ordered-product",
+      "lean_fragment": "      ∃ (P : Matrix (Fin n) (Fin n) ℂ)\n        (T : Fin C → Matrix (Fin n) (Fin n) ℂ),\n        IsUnit P ∧ (∀ k, GarciaMarcoToeplitz.IsOrdinaryToeplitz (T k)) ∧\n          M = P * (List.ofFn T).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Since the identity matrix is Toeplitz, a bound of at most $C$ factors is equivalent to using exactly $C$ factors.",
+      "id": "identity-padding",
+      "lean_fragment": "(T : Fin C → Matrix (Fin n) (Fin n) ℂ),",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-58891096fff7b8a2aa271eff851c9b145d694f0e",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the whole first sentence of Conjecture 5.1 by placing the uniform positive count before the dimension and input, followed by the ordered factorization.",
+      "credit": "Ignacio García-Marco, Irene Márquez-Corbella and Daniel Seco pose Conjecture 5.1 in arXiv:2506.16432v1, p. 16. Their paper records C = 3 for sizes 3 and 4. TrureTuring’s pinned FactorizationRefutation.result supplies a general refutation.",
+      "motivation": "An invertible left multiplier represents a reversible change of rows. The authors ask whether one fixed Toeplitz length bound then works for every square complex matrix.",
+      "statement": "Does there exist a positive integer $C$ such that for every positive integer $n$ and every complex $n\\times n$ matrix $M$, there are an invertible complex $n\\times n$ matrix $P$ and complex $n\\times n$ Toeplitz matrices $T_1,\\ldots,T_C$ satisfying\n$$\nM=P T_1\\cdots T_C \\, ?\n$$",
+      "title": "Uniform Toeplitz factorization with an invertible left factor (García-Marco–Márquez-Corbella–Seco, Conjecture 5.1)"
+    },
+    "zh": {
+      "contribution": "目标形式化猜想 5.1 首句，先量化统一的正整数因子数，再量化正维数和输入矩阵，然后要求有序分解。",
+      "credit": "Ignacio García-Marco、Irene Márquez-Corbella 与 Daniel Seco 在 arXiv:2506.16432v1 第 16 页提出猜想 5.1，并报告维数 3 和 4 可取 C = 3。固定的 TrureTuring 声明 FactorizationRefutation.result 给出首句的一般否证。",
+      "motivation": "可逆左因子对应可逆行变换。作者询问任意复方阵经这样的变换后，是否都可分解为个数有统一上界的 Toeplitz 因子。",
+      "statement": "是否存在正整数 $C$，使得对每个正整数 $n$ 和每个 $n\\times n$ 复矩阵 $M$，都存在一个 $n\\times n$ 可逆复矩阵 $P$ 和 $n\\times n$ 复 Toeplitz 矩阵 $T_1,\\ldots,T_C$，满足\n$$\nM=P T_1\\cdots T_C \\, ?\n$$",
+      "title": "允许可逆左因子的统一 Toeplitz 分解（García-Marco、Márquez-Corbella 与 Seco 猜想 5.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-031011-F4C9-GarciaMarcoUniformToeplitzFactorization51",
+  "review_scope": {
+    "boundary_cases": "Size one allows every scalar matrix as Toeplitz. Zero size and length are excluded. Singular matrices remain in the input domain.",
+    "correspondence": {
+      "conclusion": "One count C works for all positive sizes and inputs, with each matrix equal to a left unit times C ordered Toeplitz factors.",
+      "correspondence": "The successor bounds on Fin n give the paper’s adjacent diagonal test. IsUnit supplies invertibility and the list gives the product order.",
+      "definitions": "Equation (1) defines ordinary Toeplitz matrices, and Proposition 4.3 explicitly places the invertible multiplier on the left.",
+      "hypotheses": "The size and common count are positive integers. The entries are complex and the input matrix can have arbitrary rank.",
+      "reviewer": "site-review-AUYPhU6ofomsrrMgppUOFedPLi6lS8M9J8ushhMz04U",
+      "scope": "The target covers the first sentence. The numerical comparison following In particular and the neighboring numbered conjectures have separate scopes.",
+      "source_statement": "The proposition is the complete first sentence of Conjecture 5.1 in §5.2, printed and PDF p. 16 of arXiv:2506.16432v1."
+    },
+    "dependencies": "The target imports Mathlib for complex numbers, finite indices, matrices, units and ordered lists. The separate disproof imports the pinned TrureTuring module.",
+    "domains": "All matrices lie in Matrix (Fin n) (Fin n) ℂ. Both C and n are natural numbers guarded by strict positivity.",
+    "nonvacuity": "The universal input domain contains the identity and zero at every admissible size, as well as all remaining complex square matrices.",
+    "preparer": "site-publication-58891096fff7b8a2aa271eff851c9b145d694f0e",
+    "reviewer": "site-review-AUYPhU6ofomsrrMgppUOFedPLi6lS8M9J8ushhMz04U",
+    "source_sha256": "c5792dac56ea31e8297bdc3116d954448d3261eb6cd44bdd1cb4939bb51bbeee",
+    "target_digest": "00259f5c8e9d6677e52c6cd252646c9b3028fe497b8eaa1ef3fdc311f3bbab09"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ignacio García-Marco",
+      "Irene Márquez-Corbella",
+      "Daniel Seco"
+    ],
+    "locator": "§5.2, Conjecture 5.1, first sentence, printed and PDF p. 16.",
+    "path": "README.md",
+    "prior_credit": "García-Marco, Márquez-Corbella, and Seco proposed the factorization in the first sentence of Conjecture 5.1. They report that $C=3$ suffices in dimensions $3$ and $4$.",
+    "revision": "58891096fff7b8a2aa271eff851c9b145d694f0e",
+    "sha256": "c5792dac56ea31e8297bdc3116d954448d3261eb6cd44bdd1cb4939bb51bbeee"
+  },
+  "source_digest": "c5792dac56ea31e8297bdc3116d954448d3261eb6cd44bdd1cb4939bb51bbeee",
+  "sources": {
+    "README.md": {
+      "sha256": "c5792dac56ea31e8297bdc3116d954448d3261eb6cd44bdd1cb4939bb51bbeee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef GarciaMarcoToeplitz.IsOrdinaryToeplitz {n : ℕ} (T : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ∀ (i j : Fin n) (hi : i.val + 1 < n) (hj : j.val + 1 < n),\n    T i j = T ⟨i.val + 1, hi⟩ ⟨j.val + 1, hj⟩\n\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℕ, 0 < C ∧ ∀ (n : ℕ), 0 < n →\n    ∀ M : Matrix (Fin n) (Fin n) ℂ,\n      ∃ (P : Matrix (Fin n) (Fin n) ℂ)\n        (T : Fin C → Matrix (Fin n) (Fin n) ℂ),\n        IsUnit P ∧ (∀ k, GarciaMarcoToeplitz.IsOrdinaryToeplitz (T k)) ∧\n          M = P * (List.ofFn T).prod\n",
+    "state": "preparing",
+    "target_digest": "00259f5c8e9d6677e52c6cd252646c9b3028fe497b8eaa1ef3fdc311f3bbab09"
+  },
+  "target_id": "proposition"
+}
